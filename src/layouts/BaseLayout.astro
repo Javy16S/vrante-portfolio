@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { BRAND } from '../data/brand';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${BRAND.name} — ${BRAND.tagline} para Negocios y Pymes`,
+  description = BRAND.subheadline,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme="studio">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4F2EC" id="meta-theme-color" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Cinzel:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (() => {
+        const valid = ['studio', 'raul', 'brasa', 'club'];
+        const hash = window.location.hash.replace('#', '');
+        const initial = valid.includes(hash) ? hash : 'studio';
+        document.documentElement.setAttribute('data-theme', initial);
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#trabajo"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] px-4 py-2 rounded-lg text-sm font-semibold btn-chameleon-primary"
+    >
+      Ir a los proyectos
+    </a>
+
+    <slot />
+  </body>
+</html>

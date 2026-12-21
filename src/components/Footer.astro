@@ -1,0 +1,14 @@
+---
+import { BRAND } from '../data/brand';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="py-10 border-t" style="border-color: var(--border-subtle);">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+    <p class="max-w-[68ch]">
+      <strong style="color: var(--text-primary);">{BRAND.name}</strong> · {BRAND.tagline}. Las piezas indicadas como Demo de Sector son prototipos propios con marcas ficticias.
+    </p>
+    <span class="tabular-data shrink-0">© {year} {BRAND.name}</span>
+  </div>
+</footer>

@@ -1,0 +1,77 @@
+---
+import { ArrowUpRight, ChevronDown } from 'lucide-astro';
+import { BRAND, FAQS } from '../data/brand';
+
+const whatsappHref = BRAND.whatsappUrl(
+  'Hola, quiero hablar con Vrante sobre una web y automatizaciones para mi negocio.'
+);
+---
+
+<section id="contacto" class="py-20 sm:py-28 border-t scroll-mt-20" style="border-color: var(--border-subtle);">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+    <!-- Left Column: Direct Editorial Contact (No Heavy Card Container) -->
+    <div class="lg:col-span-6 space-y-7">
+      <h2
+        class="font-display-dynamic font-extrabold text-[clamp(2.2rem,4.2vw,3.75rem)] leading-[1.02]"
+        style="color: var(--text-primary);"
+      >
+        ¿Hablamos de tu web?
+      </h2>
+
+      <p class="text-base sm:text-lg leading-relaxed max-w-[46ch]" style="color: var(--text-secondary);">
+        Cuéntanos por WhatsApp qué negocio tienes. Te decimos qué web y qué automatizaciones tienen sentido para ti, con precio cerrado y fecha de entrega.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-6 pt-1">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold btn-chameleon-primary"
+        >
+          <span>Escribir por WhatsApp</span>
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+
+        <a
+          href={BRAND.emailHref}
+          class="text-sm font-medium underline underline-offset-4 hover:opacity-75 transition-opacity"
+          style="color: var(--text-primary);"
+        >
+          {BRAND.email}
+        </a>
+      </div>
+
+      <p class="pt-5 border-t text-sm" style="border-color: var(--border-subtle); color: var(--text-muted);">
+        {BRAND.location}
+      </p>
+    </div>
+
+    <!-- Right Column: Quiet Divided FAQ Accordion -->
+    <div class="lg:col-span-6 divide-y border-y" style="border-color: var(--border-subtle);">
+      {FAQS.map((faq, idx) => (
+        <details open={idx === 0} class="faq-item group py-5" style="border-color: var(--border-subtle);">
+          <summary
+            class="list-none cursor-pointer flex items-center justify-between gap-4 font-semibold text-base"
+            style="color: var(--text-primary);"
+          >
+            <span>{faq.q}</span>
+            <ChevronDown
+              class="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+              style="color: var(--accent);"
+            />
+          </summary>
+          <p class="pt-3 pr-8 text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+            {faq.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

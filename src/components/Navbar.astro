@@ -1,0 +1,139 @@
+---
+import { ArrowUpRight, Menu, X } from 'lucide-astro';
+import { BRAND } from '../data/brand';
+
+const whatsappHref = BRAND.whatsappUrl(
+  'Hola, he visto el portfolio de Vrante y quiero hablar sobre una web y automatizaciones para mi negocio.'
+);
+
+const navLinks = [
+  { href: '#trabajo', label: 'Trabajo' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-transparent border-b border-transparent py-5"
+>
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-6">
+    <!-- Minimal Editorial Wordmark -->
+    <a href="#inicio" class="inline-flex items-baseline gap-2.5 shrink-0" aria-label="Vrante Inicio">
+      <span
+        class="font-studio font-extrabold text-xl tracking-[-0.03em]"
+        style="color: var(--text-primary);"
+      >
+        {BRAND.name}
+      </span>
+      <span
+        class="hidden sm:inline text-xs font-medium opacity-60"
+        style="color: var(--text-primary);"
+      >
+        {BRAND.tagline}
+      </span>
+    </a>
+
+    <!-- Clean 3-Link Navigation -->
+    <nav class="hidden md:flex items-center gap-9" aria-label="Navegación principal">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium opacity-75 hover:opacity-100 transition-opacity"
+          style="color: var(--text-primary);"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Single Quiet Action + Conditional Theme Reset -->
+    <div class="hidden md:flex items-center gap-5 shrink-0">
+      <button
+        type="button"
+        id="nav-reset-theme"
+        data-theme-trigger="studio"
+        class="hidden text-xs font-medium underline underline-offset-4 opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
+        style="color: var(--text-primary);"
+      >
+        Volver al estilo Vrante
+      </button>
+
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-75"
+        style="color: var(--text-primary);"
+      >
+        <span>Hablemos</span>
+        <ArrowUpRight class="w-4 h-4" style="color: var(--accent);" />
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      class="md:hidden w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer"
+      style="border-color: var(--border-strong); color: var(--text-primary);"
+    >
+      <Menu id="icon-menu-open" class="w-4 h-4" />
+      <X id="icon-menu-close" class="w-4 h-4 hidden" />
+    </button>
+  </div>
+
+  <!-- Clean Mobile Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden mt-4 border-t"
+    style="background-color: var(--bg-canvas); border-color: var(--border-subtle);"
+  >
+    <nav class="px-6 py-7 flex flex-col gap-5" aria-label="Menú móvil">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-mobile-link
+          class="font-display-dynamic text-2xl font-bold"
+          style="color: var(--text-primary);"
+        >
+          {link.label}
+        </a>
+      ))}
+      <button
+        type="button"
+        id="mobile-reset-theme"
+        data-theme-trigger="studio"
+        data-mobile-link
+        class="hidden text-left text-sm font-medium underline underline-offset-4 cursor-pointer"
+        style="color: var(--accent);"
+      >
+        Volver al estilo Vrante
+      </button>
+      <div class="pt-4 border-t" style="border-color: var(--border-subtle);">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold btn-chameleon-primary"
+        >
+          <span>Hablar por WhatsApp</span>
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  #site-header.is-scrolled {
+    background-color: var(--bg-nav);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: var(--border-subtle);
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+</style>

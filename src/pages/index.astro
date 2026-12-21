@@ -1,0 +1,343 @@
+---
+import { ArrowUpRight, ArrowDown, X } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import ChameleonMosaic from '../components/ChameleonMosaic.astro';
+import ProjectInspector from '../components/ProjectInspector.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+import { PROJECTS, THEMES } from '../data/projects';
+
+const projectQuickActions = Object.fromEntries(
+  PROJECTS.map((p) => [
+    p.id,
+    {
+      name: p.name,
+      href: p.liveUrl || '#visor-caso',
+      ctaLabel: p.isRealClient ? `Entrar a ${p.domainDisplay}` : 'Entrar a la web demo',
+      isExternal: Boolean(p.liveUrl),
+    },
+  ])
+);
+---
+
+<BaseLayout>
+  <Navbar />
+
+  <main>
+    <ChameleonMosaic />
+    <ProjectInspector />
+    <ProcessSection />
+    <ContactSection />
+  </main>
+
+  <Footer />
+
+  <!-- Contextual Floating Bottom-Right Action Pill (Only visible when a project theme is active) -->
+  <div
+    id="floating-project-bar"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div
+      class="flex items-center justify-between sm:justify-start gap-3 pl-4 pr-2 py-2 rounded-full border backdrop-blur-xl shadow-2xl"
+      style="background-color: var(--bg-surface); border-color: var(--border-strong);"
+    >
+      <span
+        id="floating-project-name"
+        class="text-xs font-semibold truncate max-w-[140px] sm:max-w-none"
+        style="color: var(--text-primary);"
+      >
+        Raúl Martínez FT
+      </span>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a
+          id="floating-project-cta"
+          href="https://raulmartinezft.es"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold btn-chameleon-primary"
+        >
+          <span id="floating-project-cta-text">Entrar a la web</span>
+          <ArrowUpRight id="floating-icon-external" class="w-3.5 h-3.5" />
+          <ArrowDown id="floating-icon-internal" class="w-3.5 h-3.5 hidden" />
+        </a>
+
+        <button
+          type="button"
+          data-theme-trigger="studio"
+          aria-label="Cerrar proyecto y volver al estilo Vrante"
+          title="Volver al estilo Vrante"
+          class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors hover:opacity-80"
+          style="background-color: var(--bg-elevated); color: var(--text-primary);"
+        >
+          <X class="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ THEMES, projectQuickActions }}>
+    (() => {
+      const VALID_THEMES = ['studio', 'raul', 'brasa', 'club'];
+      const PROJECT_THEMES = ['raul', 'brasa', 'club'];
+      const THEME_COLORS = {
+        studio: '#F4F2EC',
+        raul: '#0A0A0B',
+        brasa: '#090807',
+        club: '#EEF4FA',
+      };
+
+      let activeTheme = document.documentElement.getAttribute('data-theme') || 'studio';
+      let activeInspectorProject = PROJECT_THEMES.includes(activeTheme) ? activeTheme : 'raul';
+      let activeViewport = 'desktop';
+
+      const header = document.getElementById('site-header');
+      const statusEl = document.getElementById('mosaic-theme-status');
+      const mosaicResetBtn = document.getElementById('mosaic-reset-btn');
+      const navResetBtn = document.getElementById('nav-reset-theme');
+      const mobileResetBtn = document.getElementById('mobile-reset-theme');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+
+      const floatingBar = document.getElementById('floating-project-bar');
+      const floatingName = document.getElementById('floating-project-name');
+      const floatingCta = document.getElementById('floating-project-cta');
+      const floatingCtaText = document.getElementById('floating-project-cta-text');
+      const floatingIconExt = document.getElementById('floating-icon-external');
+      const floatingIconInt = document.getElementById('floating-icon-internal');
+
+      // Invisible-to-frosted scroll behavior
+      const syncHeaderScroll = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 36);
+      };
+      window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+      syncHeaderScroll();
+
+      // Mobile drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+
+      const closeMobileMenu = () => {
+        mobileMenu?.classList.add('hidden');
+        iconOpen?.classList.remove('hidden');
+        iconClose?.classList.add('hidden');
+        mobileBtn?.setAttribute('aria-expanded', 'false');
+      };
+
+      mobileBtn?.addEventListener('click', () => {
+        const isOpen = !mobileMenu?.classList.contains('hidden');
+        if (isOpen) {
+          closeMobileMenu();
+        } else {
+          mobileMenu?.classList.remove('hidden');
+          iconOpen?.classList.add('hidden');
+          iconClose?.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.querySelectorAll('[data-mobile-link]').forEach((el) => {
+        el.addEventListener('click', closeMobileMenu);
+      });
+
+      function syncFloatingBar(themeId) {
+        if (!floatingBar) return;
+        const action = projectQuickActions[themeId];
+        const show = Boolean(action);
+
+        floatingBar.classList.toggle('opacity-0', !show);
+        floatingBar.classList.toggle('translate-y-3', !show);
+        floatingBar.classList.toggle('pointer-events-none', !show);
+        floatingBar.classList.toggle('opacity-100', show);
+        floatingBar.classList.toggle('translate-y-0', show);
+        floatingBar.classList.toggle('pointer-events-auto', show);
+
+        if (!action) return;
+
+        if (floatingName) floatingName.textContent = action.name;
+        if (floatingCtaText) floatingCtaText.textContent = action.ctaLabel;
+        if (floatingCta) {
+          floatingCta.setAttribute('href', action.href);
+          if (action.isExternal) {
+            floatingCta.setAttribute('target', '_blank');
+            floatingCta.setAttribute('rel', 'noopener noreferrer');
+          } else {
+            floatingCta.removeAttribute('target');
+            floatingCta.removeAttribute('rel');
+          }
+        }
+        floatingIconExt?.classList.remove('hidden');
+        floatingIconInt?.classList.add('hidden');
+      }
+
+      function syncUI(themeId) {
+        const meta = THEMES[themeId] || THEMES.studio;
+        document.documentElement.setAttribute('data-theme', themeId);
+
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', THEME_COLORS[themeId] || '#F4F2EC');
+        }
+
+        if (statusEl) {
+          statusEl.textContent =
+            themeId === 'studio'
+              ? 'Estilo actual: Vrante'
+              : `Estilo actual: ${meta.shortLabel}`;
+        }
+
+        const isProjectActive = themeId !== 'studio';
+        [mosaicResetBtn, navResetBtn, mobileResetBtn].forEach((btn) => {
+          if (!btn) return;
+          btn.classList.toggle('hidden', !isProjectActive);
+        });
+
+        // Sync mosaic tiles
+        document.querySelectorAll('[data-project-tile]').forEach((tile) => {
+          const id = tile.getAttribute('data-project-tile');
+          const isCurrent = id === themeId;
+          tile.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          const label = tile.querySelector(`[data-tile-cta-label="${id}"]`);
+          if (label) {
+            label.textContent = isCurrent ? 'Seleccionado' : 'Ver proyecto';
+          }
+        });
+
+        if (PROJECT_THEMES.includes(themeId)) {
+          activeInspectorProject = themeId;
+        }
+        syncInspector(activeInspectorProject);
+        syncFloatingBar(themeId);
+      }
+
+      function syncInspector(projectId) {
+        document.querySelectorAll('[data-inspector-tab]').forEach((tab) => {
+          const id = tab.getAttribute('data-inspector-tab');
+          tab.setAttribute('aria-selected', id === projectId ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-inspector-panel]').forEach((panel) => {
+          const id = panel.getAttribute('data-inspector-panel');
+          panel.classList.toggle('hidden', id !== projectId);
+        });
+
+        syncViewport(activeViewport);
+      }
+
+      function syncViewport(mode) {
+        activeViewport = mode;
+        document.querySelectorAll('[data-viewport-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-viewport-toggle') === mode ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-view-mode="desktop"]').forEach((el) => {
+          el.classList.toggle('hidden', mode !== 'desktop');
+        });
+        document.querySelectorAll('[data-view-mode="mobile"]').forEach((el) => {
+          el.classList.toggle('hidden', mode !== 'mobile');
+          el.classList.toggle('flex', mode === 'mobile');
+        });
+      }
+
+      function applyThemeWithTransition(nextTheme, event) {
+        if (!VALID_THEMES.includes(nextTheme)) return;
+
+        if (nextTheme === activeTheme) {
+          if (PROJECT_THEMES.includes(nextTheme)) {
+            activeInspectorProject = nextTheme;
+            syncInspector(nextTheme);
+            syncFloatingBar(nextTheme);
+          }
+          return;
+        }
+
+        activeTheme = nextTheme;
+        if (nextTheme === 'studio') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } else {
+          history.replaceState(null, '', `#${nextTheme}`);
+        }
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canViewTransition =
+          typeof document.startViewTransition === 'function' && !prefersReduced;
+
+        if (!canViewTransition) {
+          syncUI(nextTheme);
+          return;
+        }
+
+        let x = window.innerWidth / 2;
+        let y = window.innerHeight / 3;
+        if (event && typeof event.clientX === 'number' && (event.clientX !== 0 || event.clientY !== 0)) {
+          x = event.clientX;
+          y = event.clientY;
+        } else if (event?.currentTarget instanceof HTMLElement) {
+          const rect = event.currentTarget.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        }
+
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+
+        const transition = document.startViewTransition(() => {
+          syncUI(nextTheme);
+        });
+
+        transition.ready
+          .then(() => {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${endRadius}px at ${x}px ${y}px)`,
+                ],
+              },
+              {
+                duration: 540,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          })
+          .catch(() => {});
+      }
+
+      document.querySelectorAll('[data-theme-trigger]').forEach((el) => {
+        el.addEventListener('click', (event) => {
+          const targetTheme = el.getAttribute('data-theme-trigger');
+          if (targetTheme) {
+            applyThemeWithTransition(targetTheme, event);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-viewport-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-viewport-toggle');
+          if (mode === 'desktop' || mode === 'mobile') {
+            syncViewport(mode);
+          }
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMobileMenu();
+          if (activeTheme !== 'studio') {
+            applyThemeWithTransition('studio', null);
+          }
+        }
+      });
+
+      syncUI(activeTheme);
+    })();
+  </script>
+</BaseLayout>

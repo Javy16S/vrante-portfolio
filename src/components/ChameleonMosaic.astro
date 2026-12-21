@@ -1,0 +1,253 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import { BRAND } from '../data/brand';
+import { PROJECTS } from '../data/projects';
+
+const raul = PROJECTS.find((p) => p.id === 'raul')!;
+const brasa = PROJECTS.find((p) => p.id === 'brasa')!;
+const club = PROJECTS.find((p) => p.id === 'club')!;
+
+const whatsappHref = BRAND.whatsappUrl(
+  'Hola, quiero hablar con Vrante sobre una web y automatizaciones para mi negocio.'
+);
+---
+
+<section id="inicio" class="pt-28 sm:pt-36 pb-10 sm:pb-14">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+    <!-- Clean Editorial Opening directly on canvas (no boxed card) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-14 sm:pb-20">
+      <div class="lg:col-span-8 space-y-5">
+        <h1
+          class="font-display-dynamic font-extrabold text-[clamp(2.6rem,5.6vw,5rem)] leading-[0.98]"
+          style="color: var(--text-primary);"
+        >
+          Diseño web y automatizaciones para negocios reales.
+        </h1>
+      </div>
+
+      <div class="lg:col-span-4 space-y-6 lg:pb-1">
+        <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
+          Creamos tu web a medida, la gestionamos cada mes y conectamos tus reservas, WhatsApp y formularios para que trabajen solos.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold btn-chameleon-primary"
+          >
+            <span>Hablar por WhatsApp</span>
+            <ArrowUpRight class="w-4 h-4" />
+          </a>
+
+          <a
+            href="#servicios"
+            class="text-sm font-medium underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity"
+            style="color: var(--text-primary);"
+          >
+            Ver servicios
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         CLEAN ASYMMETRIC MOSAIC (SELECT ANY PIECE TO SHIFT PORTFOLIO THEME)
+         ================================================================ -->
+    <div id="trabajo" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <p class="text-sm" style="color: var(--text-muted);">
+          Selecciona un proyecto del mosaico para ver la web y adaptar el estudio a su universo visual.
+        </p>
+
+        <div class="flex items-center gap-4 text-xs font-medium" style="color: var(--text-muted);">
+          <span id="mosaic-theme-status">Estilo actual: Vrante</span>
+          <button
+            type="button"
+            id="mosaic-reset-btn"
+            data-theme-trigger="studio"
+            class="hidden underline underline-offset-4 cursor-pointer"
+            style="color: var(--accent);"
+          >
+            Restablecer
+          </button>
+        </div>
+      </div>
+
+      <!-- Asymmetric 12-Column Architectural Mosaic: Pure Visual Rectangles -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+        <!-- RECTANGLE 1 (Large Landscape — 8 cols): RAÚL MARTÍNEZ FT (Cliente Real) -->
+        <button
+          type="button"
+          data-project-tile="raul"
+          data-theme-trigger="raul"
+          aria-pressed="false"
+          class="lg:col-span-8 mosaic-piece group text-left cursor-pointer focus-visible:outline-2"
+        >
+          <div
+            class="mosaic-frame relative aspect-[16/10] w-full rounded-2xl overflow-hidden border"
+            style="background-color: #0A0A0B; border-color: var(--border-subtle);"
+          >
+            <img
+              src={raul.heroImage}
+              alt={raul.heroAlt}
+              loading="eager"
+              class="w-full h-full object-cover object-top"
+            />
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="background: linear-gradient(180deg, rgba(10,10,11,0.08) 0%, rgba(10,10,11,0.18) 55%, rgba(10,10,11,0.78) 100%);"
+            />
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7 flex items-end justify-between gap-4">
+              <div class="space-y-1">
+                <p
+                  class="text-2xl sm:text-4xl font-bold uppercase leading-none text-[#F5F5F2]"
+                  style="font-family: var(--font-raul-display);"
+                >
+                  {raul.name}
+                </p>
+                <p class="text-xs sm:text-sm text-[#D4D4D8]">
+                  Entrenamiento personal · Web en producción ({raul.domainDisplay})
+                </p>
+              </div>
+              <span
+                class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-white/90 shrink-0"
+              >
+                <span data-tile-cta-label="raul">Ver proyecto</span>
+                <ArrowUpRight class="w-4 h-4" />
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- RECTANGLE 2 (Tall Portrait — 4 cols): BRASA & SARMIENTO (Demo Hostelería) -->
+        <button
+          type="button"
+          data-project-tile="brasa"
+          data-theme-trigger="brasa"
+          aria-pressed="false"
+          class="lg:col-span-4 mosaic-piece group text-left cursor-pointer focus-visible:outline-2"
+        >
+          <div
+            class="mosaic-frame relative aspect-[4/5] lg:aspect-[10/13] w-full rounded-2xl overflow-hidden border"
+            style="background-color: #090807; border-color: var(--border-subtle);"
+          >
+            <img
+              src={brasa.secondaryImage}
+              alt={brasa.secondaryAlt}
+              loading="eager"
+              class="w-full h-full object-cover object-center"
+            />
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="background: linear-gradient(180deg, rgba(9,8,7,0.06) 0%, rgba(9,8,7,0.2) 55%, rgba(9,8,7,0.84) 100%);"
+            />
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 space-y-1">
+              <p
+                class="text-2xl sm:text-3xl font-bold leading-tight text-[#FAF8F5]"
+                style="font-family: var(--font-editorial-serif);"
+              >
+                {brasa.name}
+              </p>
+              <p class="text-xs sm:text-sm text-[#DDD4C8]">
+                Restauración · Demo de sector
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- RECTANGLE 3 (Wide Editorial — 7 cols): CLUB ESPORTIU LEVANTE (Demo Deporte) -->
+        <button
+          type="button"
+          data-project-tile="club"
+          data-theme-trigger="club"
+          aria-pressed="false"
+          class="lg:col-span-7 mosaic-piece group text-left cursor-pointer focus-visible:outline-2"
+        >
+          <div
+            class="mosaic-frame relative aspect-[16/9] w-full rounded-2xl overflow-hidden border"
+            style="background-color: #EEF4FA; border-color: var(--border-subtle);"
+          >
+            <img
+              src={club.heroImage}
+              alt={club.heroAlt}
+              loading="eager"
+              class="w-full h-full object-cover object-center"
+            />
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="background: linear-gradient(180deg, rgba(15,23,42,0.04) 0%, rgba(15,23,42,0.16) 55%, rgba(15,23,42,0.78) 100%);"
+            />
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 flex items-end justify-between gap-4">
+              <div class="space-y-1">
+                <p
+                  class="text-2xl sm:text-3xl font-bold leading-tight text-white"
+                  style="font-family: var(--font-editorial-serif);"
+                >
+                  {club.name}
+                </p>
+                <p class="text-xs sm:text-sm text-white/85">
+                  Club deportivo · Demo de sector
+                </p>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-white/90 shrink-0">
+                <span data-tile-cta-label="club">Ver proyecto</span>
+                <ArrowUpRight class="w-4 h-4" />
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- RECTANGLE 4 (Editorial Secondary — 5 cols): BRASA DISH / DETAIL PREVIEW -->
+        <button
+          type="button"
+          data-theme-trigger="brasa"
+          class="lg:col-span-5 mosaic-piece group text-left cursor-pointer focus-visible:outline-2"
+          aria-label="Explorar universo editorial de Brasa & Sarmiento"
+        >
+          <div
+            class="mosaic-frame relative aspect-[16/10] lg:aspect-[16/12.6] w-full rounded-2xl overflow-hidden border"
+            style="background-color: #090807; border-color: var(--border-subtle);"
+          >
+            <img
+              src={brasa.heroImage}
+              alt={brasa.heroAlt}
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="background: linear-gradient(180deg, rgba(9,8,7,0.04) 0%, rgba(9,8,7,0.15) 60%, rgba(9,8,7,0.74) 100%);"
+            />
+            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+              <p class="text-xs sm:text-sm text-[#FAF8F5]/90 max-w-[34ch]">
+                Fotografía, diseño editorial y reservas por WhatsApp pensadas para cada sector.
+              </p>
+              <ArrowUpRight class="w-4 h-4 text-[#E5A93C] shrink-0" />
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mosaic-piece .mosaic-frame {
+    transition:
+      border-color 280ms ease,
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mosaic-piece:hover .mosaic-frame {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .mosaic-piece[aria-pressed="true"] .mosaic-frame {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent), var(--shadow-active);
+  }
+</style>

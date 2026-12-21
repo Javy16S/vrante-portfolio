@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@theme {
+  --font-studio-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-raul-display: "Barlow Condensed", "Bricolage Grotesque", sans-serif;
+  --font-editorial-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   CHAMELEON THEME ENGINE — 4 COMPLETE VISUAL WORLDS
+   ========================================================================== */
+
+:root,
+html[data-theme="studio"] {
+  --bg-canvas: #F4F2EC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E9E5DC;
+  --bg-subtle: #FAF9F6;
+  --bg-nav: rgba(244, 242, 236, 0.88);
+
+  --text-primary: #111113;
+  --text-secondary: #383632;
+  --text-muted: #5A5750;
+
+  --border-subtle: rgba(17, 17, 19, 0.11);
+  --border-strong: rgba(17, 17, 19, 0.24);
+
+  --accent: #C85A32;
+  --accent-hover: #A94723;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(200, 90, 50, 0.12);
+  --accent-secondary: #1E5A46;
+
+  --btn-primary-bg: #111113;
+  --btn-primary-text: #F4F2EC;
+  --btn-primary-hover: #28282D;
+
+  --shadow-card: 0 12px 32px -16px rgba(17, 17, 19, 0.14);
+  --shadow-active: 0 20px 44px -20px rgba(200, 90, 50, 0.28);
+
+  --font-display-active: var(--font-studio-display);
+  --display-tracking: -0.03em;
+  --display-transform: none;
+
+  --scrollbar-track: #E9E5DC;
+  --scrollbar-thumb: #A9A49A;
+  color-scheme: light;
+}
+
+html[data-theme="raul"] {
+  --bg-canvas: #0A0A0B;
+  --bg-surface: #121216;
+  --bg-elevated: #1A1A21;
+  --bg-subtle: #15151B;
+  --bg-nav: rgba(10, 10, 11, 0.88);
+
+  --text-primary: #F5F5F2;
+  --text-secondary: #D4D4D8;
+  --text-muted: #9898A6;
+
+  --border-subtle: rgba(245, 245, 242, 0.1);
+  --border-strong: rgba(37, 99, 235, 0.55);
+
+  --accent: #2563EB;
+  --accent-hover: #3B82F6;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --accent-secondary: #60A5FA;
+
+  --btn-primary-bg: #2563EB;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #3B82F6;
+
+  --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.65);
+  --shadow-active: 0 24px 52px -20px rgba(37, 99, 235, 0.42);
+
+  --font-display-active: var(--font-raul-display);
+  --display-tracking: -0.015em;
+  --display-transform: uppercase;
+
+  --scrollbar-track: #0A0A0B;
+  --scrollbar-thumb: #2563EB;
+  color-scheme: dark;
+}
+
+html[data-theme="brasa"] {
+  --bg-canvas: #090807;
+  --bg-surface: #15120F;
+  --bg-elevated: #201A15;
+  --bg-subtle: #1A1511;
+  --bg-nav: rgba(9, 8, 7, 0.88);
+
+  --text-primary: #FAF8F5;
+  --text-secondary: #DDD4C8;
+  --text-muted: #A99E91;
+
+  --border-subtle: rgba(250, 248, 245, 0.11);
+  --border-strong: rgba(255, 90, 31, 0.55);
+
+  --accent: #FF5A1F;
+  --accent-hover: #FF7542;
+  --accent-contrast: #090807;
+  --accent-soft: rgba(255, 90, 31, 0.16);
+  --accent-secondary: #E5A93C;
+
+  --btn-primary-bg: #FF5A1F;
+  --btn-primary-text: #090807;
+  --btn-primary-hover: #FF7542;
+
+  --shadow-card: 0 18px 44px -20px rgba(0, 0, 0, 0.72);
+  --shadow-active: 0 24px 56px -20px rgba(255, 90, 31, 0.36);
+
+  --font-display-active: var(--font-editorial-serif);
+  --display-tracking: -0.02em;
+  --display-transform: none;
+
+  --scrollbar-track: #090807;
+  --scrollbar-thumb: #FF5A1F;
+  color-scheme: dark;
+}
+
+html[data-theme="club"] {
+  --bg-canvas: #EEF4FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E1ECF6;
+  --bg-subtle: #F7FAFD;
+  --bg-nav: rgba(238, 244, 250, 0.9);
+
+  --text-primary: #0F172A;
+  --text-secondary: #24344D;
+  --text-muted: #475A74;
+
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(30, 111, 167, 0.52);
+
+  --accent: #1E6FA7;
+  --accent-hover: #165987;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(30, 111, 167, 0.12);
+  --accent-secondary: #B85D38;
+
+  --btn-primary-bg: #1E6FA7;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #165987;
+
+  --shadow-card: 0 14px 34px -18px rgba(15, 23, 42, 0.14);
+  --shadow-active: 0 22px 46px -18px rgba(30, 111, 167, 0.3);
+
+  --font-display-active: var(--font-editorial-serif);
+  --display-tracking: -0.02em;
+  --display-transform: none;
+
+  --scrollbar-track: #E1ECF6;
+  --scrollbar-thumb: #1E6FA7;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   BASE & BROWSER SURFACE THEMING
+   ========================================================================== */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: clip;
+    caret-color: var(--accent);
+    transition:
+      background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & SEMANTIC UTILITIES
+   ========================================================================== */
+
+.font-display-dynamic {
+  font-family: var(--font-display-active);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-transform);
+  text-wrap: balance;
+}
+
+.font-studio {
+  font-family: var(--font-studio-display);
+}
+
+.tabular-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-chameleon-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.btn-chameleon-primary:hover {
+  background-color: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-chameleon-primary:active {
+  transform: translateY(0);
+}
+
+.btn-chameleon-ghost {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.btn-chameleon-ghost:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   MOSAIC INTERACTIVE TILES (CONTAINER FEEDBACK ONLY — ZERO IMAGE HOVER SCALE)
+   ========================================================================== */
+
+.mosaic-project-tile {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mosaic-project-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--tile-accent, var(--accent));
+}
+
+.mosaic-project-tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    var(--shadow-active);
+}
+
+/* ==========================================================================
+   SIGNATURE MOTION: RADIAL VIEW TRANSITION ON THEME SWITCH
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Subtle pulsing status dot for live automation telemetry */
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.live-dot {
+  animation: pulse-live 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

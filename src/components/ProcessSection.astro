@@ -1,0 +1,62 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import { BRAND, PROCESS_STEPS } from '../data/brand';
+
+const whatsappHref = BRAND.whatsappUrl(
+  'Hola, quiero conocer los servicios y precios de Vrante para web y automatizaciones.'
+);
+---
+
+<section id="servicios" class="py-20 sm:py-28 border-t scroll-mt-20" style="border-color: var(--border-subtle);">
+  <div class="max-w-[1360px] mx-auto px-5 sm:px-8 space-y-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+      <h2
+        class="lg:col-span-7 font-display-dynamic font-extrabold text-[clamp(2rem,4vw,3.4rem)] leading-[1.03]"
+        style="color: var(--text-primary);"
+      >
+        Qué construimos y gestionamos para tu negocio
+      </h2>
+      <p class="lg:col-span-5 text-base leading-relaxed" style="color: var(--text-secondary);">
+        Tres bloques pensados para que no tengas que coordinar diseñadores, técnicos ni herramientas sueltas.
+      </p>
+    </div>
+
+    <!-- Clean Editorial Typographic Ledger (Zero Generic Icon Cards) -->
+    <div class="divide-y border-y" style="border-color: var(--border-subtle);">
+      {PROCESS_STEPS.map((item) => (
+        <div
+          class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline"
+          style="border-color: var(--border-subtle);"
+        >
+          <span class="lg:col-span-2 tabular-data text-xs font-semibold" style="color: var(--accent);">
+            {item.step}
+          </span>
+          <h3 class="lg:col-span-4 font-bold text-2xl sm:text-[26px] leading-snug" style="color: var(--text-primary);">
+            {item.title}
+          </h3>
+          <div class="lg:col-span-6 space-y-2.5">
+            <p class="text-base leading-relaxed max-w-[54ch]" style="color: var(--text-secondary);">
+              {item.description}
+            </p>
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">
+              {item.deliverable}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 hover:opacity-75 transition-opacity"
+        style="color: var(--text-primary);"
+      >
+        <span>Pedir presupuesto adaptado a mi negocio</span>
+        <ArrowUpRight class="w-4 h-4" style="color: var(--accent);" />
+      </a>
+    </div>
+  </div>
+</section>
